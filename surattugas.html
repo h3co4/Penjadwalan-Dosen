@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Transport Lokal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* General Styling */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      display: flex;
+      background: #f9f9f9;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #0056D2;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar-header {
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu li {
+      margin-bottom: 15px;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .menu a.active,
+    .menu a:hover {
+      background: #003EA0;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #0056D2;
+      margin: 0;
+    }
+
+    header p {
+      color: #666;
+    }
+
+    /* Data Surat Tugas Section */
+    .data-surat-tugas .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .data-surat-tugas .header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #0056D2;
+    }
+
+    .data-surat-tugas .btn-add {
+      padding: 12px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    table {
+      width: 100%; /* Memastikan tabel mengisi lebar kontainer */
+      border-collapse: collapse;
+      margin-top: 20px;
+      table-layout: fixed; /* Mengatur layout tabel agar lebih teratur */
+    }
+
+    table th, table td {
+      padding: 15px; /* Meningkatkan padding untuk sel */
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+
+    table th {
+      background-color: #0056D2;
+      color: white;
+      font-weight: 600; /* Menebalkan teks header */
+    }
+
+    table a {
+      color: white;
+      background-color: #004aad;
+      padding: 5px 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block; /* Memastikan link terlihat seperti tombol */
+    }
+
+    /* Pegawai List in Table */
+    .pegawai-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pagination {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .pagination button {
+      margin: 0 5px;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      background-color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .pagination button.active-page {
+      background-color: #0056D2;
+      color: white;
+    }
+
+    @media (min-width: 768px) {
+      table th, table td {
+        padding: 20px; /* Meningkatkan padding pada layar yang lebih besar */
+      }
+
+      .btn-add {
+        padding: 12px 20px; /* Meningkatkan ukuran tombol tambah */
+        font-size: 1rem; /* Meningkatkan ukuran font tombol */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h2>Transport Lokal</h2>
+      </div>
+      <ul class="menu">
+        <li><a href="beranda.html" class="active"><i class="icon">🏠</i> Dashboard</a></li>
+        <li><a href="#"><i class="icon">📄</i> Surat Tugas</a></li>
+        <li><a href="#"><i class="icon">📋</i> Daftar Surat Tugas</a></li>
+        <li><a href="#"><i class="icon">👤</i> Manajemen User</a></li>
+        <li><a href="#"><i class="icon">🔒</i> Ubah Password</a></li>
+        <li><a href="#"><i class="icon">🚪</i> Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header>
+        <h1>Dashboard</h1>
+        <p>Welcome back! Here’s your Surat Tugas list.</p>
+      </header>
+
+      <!-- Data Surat Tugas Section -->
+      <section class="data-surat-tugas">
+        <div class="header">
+          <h2>Data Surat Tugas</h2>
+          <button class="btn-add">Tambah Surat Tugas</button>
+        </div>
+
+        <table id="suratTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>ID Surat</th>
+              <th>Tgl Surat</th>
+              <th>Tempat dan Tujuan</th>
+              <th>Pegawai yg Ditugaskan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><a href="#">#0014</a></td>
+              <td>2024-02-04</td>
+              <td>aosdads di Jakarta</td>
+              <td>Febriza Imansuri</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><a href="#">#0013</a></td>
+              <td>2024-01-02</td>
+              <td>asd di asd</td>
+              <td>Ahlan Ismono</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><a href="#">#0012</a></td>
+              <td>2024-01-02</td>
+              <td>asd di asd</td>
+              <td>
+                <ul class="pegawai-list">
+                  <li>Admin TL</li>
+                  <li>Abdussalam Topandi</li>
+                  <li>Ahlan Ismono</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pagination">
+          <button disabled>Previous</button>
+          <button class="active-page">1</button>
+          <button>Next</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    document.querySelector(".btn-add").addEventListener("click", () => {
+      alert("Tambah Surat Tugas clicked!");
+    });
+  </script>
+</body>
+</html>

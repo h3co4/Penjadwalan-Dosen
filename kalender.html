@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender Kegiatan</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        padding: 0;
+        background-color: #f4f4f9;
+    }
+    h1 {
+        text-align: center;
+    }
+    .calendar-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        max-width: 100%;
+    }
+    .calendar-nav button {
+        background-color: #007bff;
+        color: rgb(0, 0, 0);
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    .calendar-nav button:hover {
+        background-color: #0056b3;
+    }
+    .calendar-nav .current-view {
+        margin: 0 20px;
+        font-size: 1.1em;
+    }
+    .calendar-view {
+        max-width: 100%;
+        margin: auto;
+        border: 1px solid #000000af;
+    }
+    .calendar-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+    .calendar-table th, .calendar-table td {
+        border: 1px solid #000000;
+        text-align: center; /* Center horizontally */
+        padding: 5px;
+        position: relative;
+        height: 100px;
+        vertical-align: top; /* Align cells to the top */
+    }
+    .calendar-table th {
+        background-color: #acaaaa;
+        font-size: 1.2em;
+        vertical-align: middle; /* Increase the font size for days */
+    }
+    .calendar-table td {
+        height: 100px; /* Set a fixed height for consistency */
+        cursor: pointer; /* Change cursor to pointer for clickable cells */
+    }
+    .calendar-table td span {
+        position: absolute;
+        top: 5px; /* Position the date at the top */
+        left: 5px; /* Position the date to the left */
+        font-weight: bold;
+        color: black; /* Set the date color to black */
+    }
+</style>
+</head>
+<body>
+
+<h1>Kalender Kegiatan</h1>
+
+<div class="calendar-nav">
+    <button id="prevBtn">&lt;</button>
+    <div class="current-view" id="currentView">Month Year</div>
+    <button id="nextBtn">&gt;</button>
+</div>
+
+<div class="calendar-view">
+    <table class="calendar-table">
+        <thead>
+        <tr>
+            <th>Sunday</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+        </tr>
+        </thead>
+        <tbody id="calendarBody">
+        <!-- Calendar dates will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+const currentViewElem = document.getElementById('currentView');
+const calendarBody = document.getElementById('calendarBody');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+let currentMonth = new Date().getMonth();
+let currentYear = new Date().getFullYear();
+
+// Days of the week
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// Function to render the calendar
+function renderCalendar() {
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const today = new Date();
+    calendarBody.innerHTML = '';
+
+    // Set current view
+    currentViewElem.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+    let date = 1;
+    let rowsNeeded = Math.ceil((firstDay + lastDate) / 7); // Calculate number of rows needed
+    
+    for (let i = 0; i < rowsNeeded; i++) {  // Only create needed rows
+        const row = document.createElement('tr');
+
+        for (let j = 0; j < 7; j++) {
+            const cell = document.createElement('td');
+            const dateLink = document.createElement('a'); // Create an anchor element
+
+            // Set link properties
+            dateLink.href = `detail.html?date=${date}&month=${currentMonth + 1}&year=${currentYear}`; // Set URL for link
+            dateLink.style.display = 'block'; // Make link fill the cell
+            dateLink.style.height = '100%'; // Set link height to fill the cell
+            dateLink.style.textDecoration = 'none'; // Remove underline from link
+
+            if (i === 0 && j < firstDay) {
+                // Empty cells before the first date
+                cell.innerHTML = '';
+            } else if (date > lastDate) {
+                // Empty cells after the last date
+                cell.innerHTML = '';
+            } else {
+                // Add date to the cell
+                const dateSpan = document.createElement('span');
+                dateSpan.textContent = date;
+                dateLink.appendChild(dateSpan); // Append the date to the link
+                cell.appendChild(dateLink); // Append the link to the cell
+
+                // Highlight today's date with light blue
+                if (date === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+                    cell.style.backgroundColor = '#add8e6';  // Light blue background
+                }
+
+                date++;
+            }
+            row.appendChild(cell);
+        }
+
+        calendarBody.appendChild(row);
+    }
+}
+
+// Navigate to previous month
+prevBtn.addEventListener('click', () => {
+    currentMonth--;
+    if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+    }
+    renderCalendar();
+});
+
+// Navigate to next month
+nextBtn.addEventListener('click', () => {
+    currentMonth++;
+    if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+    }
+    renderCalendar();
+});
+
+// Render the initial calendar
+renderCalendar();
+</script>
+
+</body>
+</html>

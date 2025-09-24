@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan Account</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <style>
+    /* CSS */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      background-color: #eaf6fb;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #1e90ff; /* Warna biru laut */
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      color: #fff; /* Warna teks putih */
+    }
+
+    .logo {
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .menu ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .menu ul li {
+      margin: 10px 0;
+    }
+
+    .menu ul li a {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .menu ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background-color: #f5f7fb;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #1e90ff;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .form-container {
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f5f7fb;
+    }
+
+    .form-group input:disabled {
+      background-color: #e9ecef;
+    }
+
+    .form-group button {
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      background-color: #28a745;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .form-group button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">TRANSPORT LOKAL</div>
+      <nav class="menu">
+        <ul>
+          <li><a href="beranda.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li><a href="surattugas.html"><i class="fas fa-envelope"></i> Surat Tugas</a></li>
+          <li><a href="daftarsurattugas.html"><i class="fas fa-list"></i> Daftar Surat Tugas</a></li>
+          <li><a href="#"><i class="fas fa-user-cog"></i> Manajemen User</a></li>
+          <li><a href="#"><i class="fas fa-key"></i> Ubah Password</a></li>
+          <li><a href="formcuti.html"><i class="fas fa-calendar-alt"></i> Form Cuti</a></li>
+          <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="header">
+        Pengaturan Account
+      </header>
+      <div class="content">
+        <div class="form-container">
+          <h2>Pengaturan account</h2>
+          <form>
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" value="admin" disabled>
+            </div>
+            <div class="form-group">
+              <label for="new-password">Password baru</label>
+              <input type="password" id="new-password" placeholder="Masukkan password baru">
+            </div>
+            <div class="form-group">
+              <label for="repeat-password">Ulangi Password baru</label>
+              <input type="password" id="repeat-password" placeholder="Masukkan ulang password baru">
+            </div>
+            <div class="form-group">
+              <button type="submit">Ubah password</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
